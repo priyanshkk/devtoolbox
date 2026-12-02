@@ -46,6 +46,35 @@
     "license": "https://opensource.org/licenses/MIT"
   }
   </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my data uploaded anywhere in DevToolbox?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. All processing happens in your browser tab using standard web APIs. The app has no server component and sends no analytics." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can DevToolbox be used offline?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. After the first visit a service worker caches the app, so every tool keeps working without a network connection." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is DevToolbox free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is MIT licensed and free forever, with no sign-up, ads or usage limits." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does DevToolbox verify JWT signatures?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The JWT decoder only reads the header and payload. Signature verification requires the secret key and must be done on your server." }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -144,6 +173,38 @@
             </div>
           </div>
         </div>
+
+        <noscript>
+          <section class="tool-panel" style="margin-bottom:1.5rem">
+            <h2>All 22 tools</h2>
+            <p>DevToolbox is a free, open-source collection of browser-based developer utilities. Everything runs locally — no uploads, no sign-up, no tracking.</p>
+            <ul>
+              <li><b>JSON Formatter</b> — format, minify and validate JSON with exact error positions.</li>
+              <li><b>JWT Decoder</b> — decode a JSON Web Token header and payload, inspect expiry claims.</li>
+              <li><b>Base64 Encode / Decode</b> — UTF-8 safe Base64 with URL-safe output.</li>
+              <li><b>URL Encoder / Decoder</b> — percent-encode query values or whole URLs.</li>
+              <li><b>Hash Generator</b> — SHA-1, SHA-256, SHA-384 and SHA-512 digests.</li>
+              <li><b>UUID Generator</b> — bulk cryptographically random UUID v4 values.</li>
+              <li><b>Password Generator</b> — strong random passwords with an entropy estimate.</li>
+              <li><b>Regex Tester</b> — test regular expressions with live highlighting and groups.</li>
+              <li><b>Timestamp Converter</b> — Unix seconds and milliseconds to local and UTC dates.</li>
+              <li><b>Color Converter</b> — HEX, RGB, HSL, contrast ratios and lightness scale.</li>
+              <li><b>Text Diff Checker</b> — line-by-line comparison of two texts.</li>
+              <li><b>Case Converter</b> — camelCase, PascalCase, snake_case, kebab-case and more.</li>
+              <li><b>Slug Generator</b> — clean URL slugs with accent normalisation.</li>
+              <li><b>Lorem Ipsum Generator</b> — placeholder paragraphs, sentences or words.</li>
+              <li><b>Text Statistics</b> — characters, words, sentences, reading time and frequency.</li>
+              <li><b>HTML Entity Encoder</b> — escape or decode named and numeric entities.</li>
+              <li><b>CSV ↔ JSON</b> — convert both ways with quoted fields and custom delimiters.</li>
+              <li><b>URL Parser</b> — protocol, host, path, query parameters and hash.</li>
+              <li><b>HMAC Generator</b> — sign messages with HMAC-SHA-1/256/384/512.</li>
+              <li><b>Number Base Converter</b> — binary, octal, decimal, hex and base36 with BigInt.</li>
+              <li><b>Random Generator</b> — random strings, integers or picks from a list.</li>
+              <li><b>Markdown Preview</b> — sanitised live Markdown rendering.</li>
+            </ul>
+            <p>Enable JavaScript to use the interactive tools.</p>
+          </section>
+        </noscript>
 
         <div class="section-head" id="tools">
           <div>
