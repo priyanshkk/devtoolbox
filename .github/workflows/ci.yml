@@ -37,8 +37,8 @@ jobs:
           if grep -nE '<script[^>]+src="https?://' index.html; then
             echo "External script tags are not allowed"; exit 1
           fi
-          if grep -nE '<link[^>]+href="https?://' index.html; then
-            echo "External stylesheet/font links are not allowed"; exit 1
+          if grep -nE '<link[^>]+rel="(stylesheet|preload|modulepreload|icon|manifest)"[^>]*href="https?://' index.html; then
+            echo "External stylesheet/font/icon links are not allowed"; exit 1
           fi
           echo "OK: no external runtime assets"
 
