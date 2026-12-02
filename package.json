@@ -1,0 +1,37 @@
+{
+  "name": "devtoolbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "22 fast, private developer tools that run entirely in your browser. No dependencies, no uploads, no tracking.",
+  "keywords": [
+    "developer-tools",
+    "json-formatter",
+    "jwt-decoder",
+    "regex-tester",
+    "base64",
+    "hash-generator",
+    "uuid-generator",
+    "password-generator",
+    "csv-to-json",
+    "diff-checker",
+    "markdown-preview",
+    "offline",
+    "pwa",
+    "privacy",
+    "vanilla-javascript"
+  ],
+  "homepage": "https://priyanshkk.github.io/devtoolbox/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priyanshkk/devtoolbox.git"
+  },
+  "bugs": {
+    "url": "https://github.com/priyanshkk/devtoolbox/issues"
+  },
+  "author": "Priyanshu Kumar (https://github.com/priyanshkk)",
+  "license": "MIT",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "check": "node --check app.js && node --check sw.js"
+  }
+}

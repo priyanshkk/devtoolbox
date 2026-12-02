@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevToolbox — 22 Free Developer Tools in Your Browser</title>
+  <meta name="description" content="A fast, private, open-source developer toolbox: JSON formatter, JWT decoder, Base64, regex tester, hash generator, UUID, password generator, CSV to JSON, diff checker, and more. No uploads, no sign-up, no tracking.">
+  <meta name="keywords" content="developer tools, json formatter, jwt decoder, base64 encoder, regex tester, hash generator, uuid generator, password generator, csv to json, diff checker, url encoder, timestamp converter, color converter, markdown preview, hmac generator, base converter, random string generator">
+  <meta name="author" content="Priyanshu Kumar">
+  <meta name="theme-color" content="#070b14">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://priyanshkk.github.io/devtoolbox/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DevToolbox — 22 Free Developer Tools in Your Browser">
+  <meta property="og:description" content="JSON, JWT, Base64, regex, hashes, UUIDs, CSV, diff, and more. Fast, private, open source. Nothing leaves your browser.">
+  <meta property="og:url" content="https://priyanshkk.github.io/devtoolbox/">
+  <meta property="og:site_name" content="DevToolbox">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DevToolbox — 22 Free Developer Tools">
+  <meta name="twitter:description" content="A fast, private, open-source toolbox for everyday developer tasks. No uploads. No tracking.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    try {
+      const stored = localStorage.getItem('devtoolbox:theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.dataset.theme = stored || (prefersLight ? 'light' : 'dark');
+    } catch (_) {}
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DevToolbox",
+    "url": "https://priyanshkk.github.io/devtoolbox/",
+    "description": "A fast, private, open-source developer toolbox with 22 browser-based utilities.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Priyanshu Kumar", "url": "https://github.com/priyanshkk" },
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <div class="scrim" id="scrim" hidden></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Tool navigation">
+      <div class="brand-row">
+        <a class="brand" href="#home" aria-label="DevToolbox home">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#6ee7ff"/>
+                  <stop offset="1" stop-color="#a78bfa"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#logoGrad)" opacity=".16"/>
+              <path d="M17 15 8 24l9 9M31 15l9 9-9 9M27 11l-6 26" fill="none" stroke="url(#logoGrad)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>DevToolbox</strong>
+            <small>developer utilities</small>
+          </span>
+        </a>
+        <button class="icon-btn close-nav" id="close-nav" type="button" aria-label="Close menu">×</button>
+      </div>
+
+      <label class="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="tool-search" type="search" placeholder="Search 22 tools…  /" autocomplete="off" aria-label="Search tools">
+        <kbd class="search-kbd">Ctrl K</kbd>
+      </label>
+
+      <nav class="nav" id="tool-nav" aria-label="Developer tools"></nav>
+
+      <div class="sidebar-bottom">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span id="theme-label">Dark</span>
+        </button>
+        <a class="gh-link" href="https://github.com/priyanshkk/devtoolbox" target="_blank" rel="noreferrer noopener">
+          <span aria-hidden="true">★</span> Star on GitHub
+        </a>
+        <p class="privacy-note">100% in your browser.<br>No uploads. No tracking.</p>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="breadcrumb" id="breadcrumb">Home</div>
+        <div class="top-actions">
+          <span class="pill" id="top-pill">22 tools</span>
+          <a class="btn ghost small" href="https://github.com/priyanshkk/devtoolbox" target="_blank" rel="noreferrer noopener">GitHub</a>
+        </div>
+      </header>
+
+      <section id="home-view" class="home" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Open source · No sign-up · Works offline</span>
+            <h1 id="home-title">Everyday developer tools,<br><span class="grad">without the noise.</span></h1>
+            <p>Format JSON, decode JWTs, test regex, hash data, convert CSV, and more — in one fast, private toolbox. Nothing you paste leaves your browser.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#json">Start with JSON</a>
+              <a class="btn ghost" href="#tools">Browse all tools</a>
+            </div>
+            <div class="hero-stats" aria-label="Project stats">
+              <div><strong id="tool-count">22</strong><span>tools</span></div>
+              <div><strong>0</strong><span>uploads</span></div>
+              <div><strong>0</strong><span>dependencies</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="code-window">
+              <div class="window-bar">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <span class="window-title">toolbox.json</span>
+              </div>
+              <pre><code><span class="tok-key">"private"</span>: <span class="tok-bool">true</span>,
+<span class="tok-key">"uploads"</span>: <span class="tok-num">0</span>,
+<span class="tok-key">"tools"</span>: [
+  <span class="tok-str">"json"</span>,
+  <span class="tok-str">"jwt"</span>,
+  <span class="tok-str">"regex"</span>,
+  <span class="tok-str">"hash"</span>,
+  <span class="tok-str">"csv"</span>
+],
+<span class="tok-key">"worksOffline"</span>: <span class="tok-bool">true</span></code></pre>
+              <div class="float-chip chip-a">✓ 100% client-side</div>
+              <div class="float-chip chip-b">⚡ 0 build step</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head" id="tools">
+          <div>
+            <span class="eyebrow">Toolbox</span>
+            <h2>Pick a tool. Get it done.</h2>
+          </div>
+          <p>Filter by name, or press <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+        </div>
+
+        <div class="tool-grid" id="home-tools"></div>
+        <div class="empty" id="home-empty" hidden>
+          <strong>No tools match that search.</strong>
+          <span>Try “json”, “regex”, “hash”, “csv”, or clear the search.</span>
+        </div>
+
+        <section class="privacy-band">
+          <div class="privacy-icon" aria-hidden="true">◎</div>
+          <div>
+            <h2>Private by design</h2>
+            <p>Every tool runs locally in your browser. There is no backend, no analytics, and no network request for the data you paste. Open the source and check.</p>
+          </div>
+          <a class="btn ghost" href="https://github.com/priyanshkk/devtoolbox" target="_blank" rel="noreferrer noopener">Read the source</a>
+        </section>
+
+        <section class="faq">
+          <h2>Quick answers</h2>
+          <details>
+            <summary>Is my data uploaded anywhere?</summary>
+            <p>No. All processing happens in this tab using browser APIs. The app has no server component and sends no analytics.</p>
+          </details>
+          <details>
+            <summary>Can I use it offline?</summary>
+            <p>Yes. After your first visit the app is cached by a service worker, so it keeps working without a network connection.</p>
+          </details>
+          <details>
+            <summary>Can I add a tool?</summary>
+            <p>Yes. Tools are plain JavaScript objects in <code>app.js</code>. Fork the repo, add a tool, and open a pull request.</p>
+          </details>
+          <details>
+            <summary>Is it free?</summary>
+            <p>Yes, MIT licensed and free forever. A star on GitHub helps other developers find it.</p>
+          </details>
+        </section>
+      </section>
+
+      <section id="tool-view" class="tool-view" hidden></section>
+
+      <footer class="footer">
+        <span>Built by <a href="https://github.com/priyanshkk" target="_blank" rel="noreferrer noopener">Priyanshu Kumar</a></span>
+        <span>MIT licensed · <a href="https://github.com/priyanshkk/devtoolbox" target="_blank" rel="noreferrer noopener">source</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

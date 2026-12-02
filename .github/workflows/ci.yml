@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: JavaScript syntax
+        run: |
+          node --check app.js
+          node --check sw.js
+
+      - name: Required files exist
+        run: |
+          for f in index.html styles.css app.js manifest.webmanifest sw.js favicon.svg robots.txt sitemap.xml LICENSE README.md; do
+            test -f "$f" || { echo "Missing $f"; exit 1; }
+          done
+
+      - name: No external runtime dependencies
+        run: |
+          if grep -nE '<script[^>]+src="https?://' index.html; then
+            echo "External script tags are not allowed"; exit 1
+          fi
+          if grep -nE '<link[^>]+href="https?://' index.html; then
+            echo "External stylesheet/font links are not allowed"; exit 1
+          fi
+          echo "OK: no external runtime assets"
+
+      - name: Manifest is valid JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('manifest OK')"

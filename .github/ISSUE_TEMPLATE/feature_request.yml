@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a new tool or an improvement
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the tool or improvement.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+      description: Who benefits and when?
+    validations:
+      required: true
+  - type: checkboxes
+    id: clientside
+    attributes:
+      label: Can it stay 100% client-side?
+      description: DevToolbox has no backend and no dependencies.
+      options:
+        - label: Yes, it can run entirely in the browser with standard web APIs
+          required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
